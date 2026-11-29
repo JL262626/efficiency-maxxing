@@ -37,9 +37,12 @@
   lsft lsft
   rsft rsft 
   enter enter
+  caps enter
   lalt lalt
   ralt ralt
   caps enter
+  bspc bspc
+  esc esc
    
   ;; --- Word & Line Selection (with 30ms delay) ---
   d (macro C-left 30 C-S-rght)  ;; Select current word
@@ -58,8 +61,6 @@
   e C-e                         ;; Hop to search bar
   r C-m                         ;; Fluent search UI
   q C-lalt                      ;; Fluent search
-
-  esc esc
 
   1  f1
   2  f2
