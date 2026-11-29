@@ -8,8 +8,11 @@
 ;; BASE LAYER
 ;; -----------------------------------------------------------------------------
 (deflayermap (base)
-  ;; Tap for Space, hold for Navigation layer (200ms timeout)
-  spc (tap-hold 200 200 spc (layer-while-held nav))
+  ;; Tap for Space, hold for Navigation layer
+  spc  (tap-hold 200 200 spc (layer-while-held nav))
+
+  ;; Hold Caps Lock to immediately activate Symbol layer (no tap action)
+  caps (layer-while-held sym)
 )
 
 ;; -----------------------------------------------------------------------------
@@ -52,9 +55,9 @@
   s C-s                         ;; Save
   w C-w
   t C-t
-  e C-e				;; Hop to search bar
-  r C-m				;; Fluent search UI
-  q C-lalt			;; Fluent search
+  e C-e                         ;; Hop to search bar
+  r C-m                         ;; Fluent search UI
+  q C-lalt                      ;; Fluent search
 
   esc esc
 
@@ -71,7 +74,72 @@
   -  f11
   =  f12
 
-  
+  __ XX
+)
+
+;; -----------------------------------------------------------------------------
+;; SYMBOL LAYER (Active while holding Caps Lock)
+;; -----------------------------------------------------------------------------
+(deflayermap (sym)
+  ;; --- Number Row (Equivalent to holding Shift) ---
+  grv S-grv  ;; ~
+  1 S-1      ;; !
+  2 S-2      ;; @
+  3 S-3      ;; #
+  4 S-4      ;; $
+  5 S-5      ;; %
+  6 S-6      ;; ^
+  7 S-7      ;; &
+  8 S-8      ;; *
+  9 S-9      ;; (
+  0 S-0      ;; )
+  - S--      ;; _
+  = S-=      ;; +
+
+  ;; --- Left Hand: Unshifted Operators (Easy Middle/Index Reach) ---
+  d -        ;; -
+  f +        ;; +
+  e S--        ;; _
+  c =        ;; =
+  r /	     ;; /
+
+  ;; --- Right Hand: Remaining Coding Symbols ---
+  y grv      ;; `
+  u [        ;; [
+  i ]        ;; ]
+  o S-,      ;; <
+  p S-.      ;; >
+
+  h S-'      ;; "
+  j S-[      ;; {
+  k S-]      ;; }
+  l S-;      ;; :
+  ; ;        ;; ;
+  g '        ;; '
+  v \        ;; \
+  b S-\      ;; |
+  n ,        ;; ,
+  m .        ;; .
+  w S-/      ;; ?
+
+  ;; --- Physical Bracket/Backslash Keys (Equivalent to Shift) ---
+  [ S-[      ;; {
+  ] S-]      ;; }
+  \ S-\      ;; |
+
+  ;; --- Essential Navigation/Editing Passthrough ---
+  spc   spc
+  bspc  bspc
+  del   del
+  enter enter
+  tab   tab
+  esc   esc
+  lctl  lctl
+  rctl  rctl
+  lsft  lsft
+  rsft  rsft
+  lalt  lalt
+  ralt  ralt
 
   __ XX
 )
