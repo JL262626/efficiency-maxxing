@@ -1,0 +1,182 @@
+;; macOS version of kanata.kbd
+;; M- = Command, A- = Option, C- = Control, S- = Shift
+
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc)
+
+;; -----------------------------------------------------------------------------
+;; BASE LAYER
+;; -----------------------------------------------------------------------------
+(deflayermap (base)
+  ;; Tap for Space, hold for Navigation layer
+  spc  (tap-hold 200 200 spc (layer-while-held nav))
+
+  ;; Hold Caps Lock to immediately activate Symbol layer (no tap action)
+  caps (layer-while-held sym)
+
+  ;; Tap for ;, hold (and press another key) for the Snippets layer.
+  ;; tap-hold-release: only becomes a hold when another key is pressed AND
+  ;; released while ; is down, so fast typing rolls like "a;b" still work.
+  ; (tap-hold-release 200 200 ; (layer-while-held snip))
+)
+
+;; -----------------------------------------------------------------------------
+;; SNIPPETS (replaces autofill.ahk on Mac)
+;; Macro output is not remapped, so the letters below are typed as-is.
+;; @ is S-2 on a US/ANSI layout.
+;; -----------------------------------------------------------------------------
+(defalias
+  em1  (macro q u o c t r i v t S-2 g m a i l . c o m)
+  em2  (macro t q t l Digit0 Digit5 Digit4 S-2 u o w m a i l . e d u . a u)
+  em3  (macro j a c k . l e S-2 v - d a q . c o m . a u)
+  gcm  (macro g i t spc c o m m i t spc - m spc S-' S-' left)
+  gad  (macro g i t spc a d d spc .)
+  gst  (macro g i t spc s t a t u s)
+)
+
+(deflayermap (snip)
+  1 @em1
+  2 @em2
+  3 @em3
+  c @gcm
+  a @gad
+  s @gst
+
+  __ XX
+)
+
+;; -----------------------------------------------------------------------------
+;; NAVIGATION LAYER (Active while holding Spacebar)
+;; -----------------------------------------------------------------------------
+(deflayermap (nav)
+  ;; --- Active Navigation Keys ---
+  i up
+  j left
+  k down
+  l rght
+  h M-left                      ;; Start of line (Mac "home")
+  ; M-rght                      ;; End of line (Mac "end")
+  u pgup
+  o pgdn
+  m del
+  n bspc
+
+  tab tab
+  lctl lctl
+  rctl rctl
+  lsft lsft
+  rsft rsft
+  lmet lmet
+  rmet rmet
+  enter enter
+  caps enter
+  lalt lalt
+  ralt ralt
+  bspc bspc
+  esc esc
+
+  ;; --- Word & Line Selection (with 30ms delay) ---
+  d (macro A-left 30 A-S-rght)  ;; Select current word
+  f (macro M-left 30 M-S-rght)  ;; Select current line
+
+  ;; --- 1-Key Clipboard / Editing Cluster (Cmd instead of Ctrl) ---
+  z M-z                         ;; Undo
+  x M-x                         ;; Cut
+  c M-c                         ;; Copy
+  v M-v                         ;; Paste
+  a M-a                         ;; Select All
+  y M-S-z                       ;; Redo
+  s M-s                         ;; Save
+  w M-w                         ;; Close tab/window
+  t M-t                         ;; New tab
+  e M-l                         ;; Hop to address/search bar
+  r M-spc                       ;; Search (Spotlight)
+  q M-spc                       ;; Search (Spotlight)
+
+  1  f1
+  2  f2
+  3  f3
+  4  f4
+  5  f5
+  6  f6
+  7  f7
+  8  f8
+  9  f9
+  0  f10
+  -  f11
+  =  f12
+
+  __ XX
+)
+
+;; -----------------------------------------------------------------------------
+;; SYMBOL LAYER (Active while holding Caps Lock)
+;; -----------------------------------------------------------------------------
+(deflayermap (sym)
+  ;; --- Number Row (Equivalent to holding Shift) ---
+  grv S-grv  ;; ~
+  1 S-1      ;; !
+  2 S-2      ;; @
+  3 S-3      ;; #
+  4 S-4      ;; $
+  5 S-5      ;; %
+  6 S-6      ;; ^
+  7 S-7      ;; &
+  8 S-8      ;; *
+  9 S-9      ;; (
+  0 S-0      ;; )
+  - S--      ;; _
+  = S-=      ;; +
+
+  ;; --- Left Hand: Unshifted Operators (Easy Middle/Index Reach) ---
+  d -        ;; -
+  f +        ;; +
+  e S--      ;; _
+  c =        ;; =
+  r /        ;; /
+
+  ;; --- Right Hand: Remaining Coding Symbols ---
+  y grv      ;; `
+  u [        ;; [
+  i ]        ;; ]
+  o S-,      ;; <
+  p S-.      ;; >
+
+  h S-'      ;; "
+  j S-[      ;; {
+  k S-]      ;; }
+  l S-;      ;; :
+  ; ;        ;; ;
+  g '        ;; '
+  v \        ;; \
+  b S-\      ;; |
+  n ,        ;; ,
+  m .        ;; .
+  w S-/      ;; ?
+
+  ;; --- Physical Bracket/Backslash Keys (Equivalent to Shift) ---
+  [ S-[      ;; {
+  ] S-]      ;; }
+  \ S-\      ;; |
+
+  ;; --- Essential Navigation/Editing Passthrough ---
+  spc   spc
+  bspc  bspc
+  del   del
+  enter enter
+  tab   tab
+  esc   esc
+  lctl  lctl
+  rctl  rctl
+  lsft  lsft
+  rsft  rsft
+  lalt  lalt
+  ralt  ralt
+  lmet  lmet
+  rmet  rmet
+
+  __ XX
+)
