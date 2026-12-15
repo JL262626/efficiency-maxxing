@@ -24,7 +24,7 @@
 )
 
 ;; -----------------------------------------------------------------------------
-;; SNIPPETS (replaces autofill.ahk on Mac)
+;; SNIPPETS
 ;; Macro output is not remapped, so the letters below are typed as-is.
 ;; @ is S-2 on a US/ANSI layout.
 ;; -----------------------------------------------------------------------------

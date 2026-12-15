@@ -13,6 +13,36 @@
 
   ;; Hold Caps Lock to immediately activate Symbol layer (no tap action)
   caps (layer-while-held sym)
+
+  ;; Tap for ;, hold (and press another key) for the Snippets layer.
+  ;; tap-hold-release: only becomes a hold when another key is pressed AND
+  ;; released while ; is down, so fast typing rolls like "a;b" still work.
+  ; (tap-hold-release 200 200 ; (layer-while-held snip))
+)
+
+;; -----------------------------------------------------------------------------
+;; SNIPPETS
+;; Macro output is not remapped, so the letters below are typed as-is.
+;; @ is S-2 on a US/ANSI layout.
+;; -----------------------------------------------------------------------------
+(defalias
+  em1  (macro q u o c t r i v t S-2 g m a i l . c o m)
+  em2  (macro t q t l Digit0 Digit5 Digit4 S-2 u o w m a i l . e d u . a u)
+  em3  (macro j a c k . l e S-2 v - d a q . c o m . a u)
+  gcm  (macro g i t spc c o m m i t spc - m spc S-' S-' left)
+  gad  (macro g i t spc a d d spc .)
+  gst  (macro g i t spc s t a t u s)
+)
+
+(deflayermap (snip)
+  1 @em1
+  2 @em2
+  3 @em3
+  c @gcm
+  a @gad
+  s @gst
+
+  __ XX
 )
 
 ;; -----------------------------------------------------------------------------

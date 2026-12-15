@@ -37,7 +37,3 @@ fi
 cd "$REPO_DIR" || exit 1
 sudo nohup "$KANATA" --cfg "$CONFIG" >"$LOG" 2>&1 &
 disown
-
-# 5. AutoHotkey has no macOS version, so autofill.ahk is not launched here.
-#    Use Espanso (brew install --cask espanso) or macOS Text Replacements
-#    for the ;1 ;2 ;3 ;c ;a ;s snippets.

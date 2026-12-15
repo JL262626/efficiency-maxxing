@@ -12,6 +12,3 @@ WScript.Sleep 1000
 ' 4. Launch Kanata as an independent background daemon
 shell.CurrentDirectory = "C:\efficiency-maxxing"
 shell.Run """C:\efficiency-maxxing\kanata_windows_gui_winIOv2_x64.exe""", 0, False
-
-' 5. Launch / Reload AutoHotkey
-shell.Run """C:\efficiency-maxxing\autofill.ahk""", 0, False
