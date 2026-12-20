@@ -14,10 +14,21 @@
   ;; Hold Caps Lock to immediately activate Symbol layer (no tap action)
   caps (layer-while-held sym)
 
+  ;; Win still works as Win (tap = Start menu), but Win+Esc sleeps the PC.
+  ;; Win+L already locks natively.
+  lmet (multi lmet (layer-while-held winkey))
+  rmet (multi rmet (layer-while-held winkey))
+
   ;; Tap for ;, hold (and press another key) for the Snippets layer.
   ;; tap-hold-release: only becomes a hold when another key is pressed AND
   ;; released while ; is down, so fast typing rolls like "a;b" still work.
   ; (tap-hold-release 200 200 ; (layer-while-held snip))
+)
+
+(deflayermap (winkey)
+  ;; Win+Esc = sleep, by typing Win+X, U, S (Power User menu > Shut down > Sleep).
+  ;; Delays let the menu open; raise them if it misses on a slow PC.
+  esc (macro M-x 300 u 150 s)
 )
 
 ;; -----------------------------------------------------------------------------
