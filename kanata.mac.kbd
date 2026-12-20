@@ -21,6 +21,15 @@
   ;; tap-hold-release: only becomes a hold when another key is pressed AND
   ;; released while ; is down, so fast typing rolls like "a;b" still work.
   ; (tap-hold-release 200 200 ; (layer-while-held snip))
+
+  ;; Cmd still works as Cmd, but Cmd+L locks the screen (Ctrl+Cmd+Q)
+  ;; instead of focusing the address bar (use Space+E for that).
+  lmet (multi lmet (layer-while-held lock))
+  rmet (multi rmet (layer-while-held lock))
+)
+
+(deflayermap (lock)
+  l C-M-q
 )
 
 ;; -----------------------------------------------------------------------------
