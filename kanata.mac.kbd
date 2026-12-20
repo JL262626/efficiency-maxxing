@@ -44,6 +44,7 @@
   gcm  (macro g i t spc c o m m i t spc - m spc S-' S-' left)
   gad  (macro g i t spc a d d spc .)
   gst  (macro g i t spc s t a t u s)
+  gpu  (macro g i t spc p u s h)
 )
 
 (deflayermap (snip)
@@ -53,6 +54,7 @@
   c @gcm
   a @gad
   s @gst
+  p @gpu
 
   __ XX
 )
